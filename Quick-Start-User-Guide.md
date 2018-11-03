@@ -12,3 +12,8 @@ The Logitech units (and any of their models should work) use a proprietary USB d
 
 # Power On & Boot
 When you apply power to the DSKY/AGC you turn on a Battery or plug in a power source, and it supplies power to the electronics. On the MINI DSKY, there is a USB cable end tucked into the battery compartment. You can look in there, find it, and either plug it into a battery or one of those USB Power Adapters that are everywhere it seems. If you plug in the power, you will see a screen test on the LCD and then the boot sequence is displayed. 
+
+***
+**SHUTDOWN WARNING!**  Please read the Shutdown instructions PRIOR to powering on the unit for the first time - failing to shutdown the computer properly may result in damage to the file system
+***
+
