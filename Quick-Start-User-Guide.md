@@ -17,3 +17,14 @@ When you apply power to the DSKY/AGC you turn on a Battery or plug in a power so
 **SHUTDOWN WARNING!**  Please read the Shutdown instructions PRIOR to powering on the unit for the first time - failing to shutdown the computer properly may result in damage to the file system
 ***
 
+On the full size DSKYs, the power switch is on the left side of the rear compartment. There is either a flush mount button or a hole the size of a paper clip diameter. Press the button and hold it in for 1 second or until the screen shows activity. Then stop pressing the button and remove the paper clip. (A ball point pen or toothpick will also work)
+
+A color test pattern will display, then the computer starts loading files as it boots. Eventually, in about a minute, the Pi will be booted up and the background graphic will display. It looks like a DSKY screen but it is just a picture of the DSKY screen set as the desktop background.
+
+// insert desktop pic no menus
+
+You can tell because you have a mouse pointer on the screen. (Obviously the DSKY did not have a mouse pointer.) This is the Pi screen background and you can change it if you want in the screen settings of the Pi. Move the mouse pointer (or touch with the stylus) to the upper-left corner of the screen and you will see a series of small icons appear - this is the main menu bar.
+
+// insert desktop pic showing menu bar
+
+
