@@ -39,3 +39,20 @@ network={
         key_mgmt=WPA-PSK
 }
 ```
+
+# Configure Pixel Desktop Environment
+
+## Auto-hide Cursor 
+Edit the autostart config file for LXDE to run the "unclutter" daemon with a 3 second delay (could be higher or lower, but I thanink small numbers will be irritating since the cursor constantly vanishes!
+
+```bash
+pi@AGC:~/.config/lxsession/LXDE-pi $ vim autostart 
+
+@lxpanel --profile LXDE-pi
+@pcmanfm --desktop --profile LXDE-pi
+@xscreensaver -no-splash
+@point-rpi
+@unclutter -idle 3
+
+(write and quit)
+```
