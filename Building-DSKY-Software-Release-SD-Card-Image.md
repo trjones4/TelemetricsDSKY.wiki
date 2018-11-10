@@ -1,0 +1,41 @@
+# Introduction
+Follow this guide to create a new complete SD card image for the DSKY's Raspberry Pi computer. This will include building a customized version of the Raspbian Operating System, installing DSKY specific hardware drivers, and compiling the VirtualAGC software that runs the Apollo guidance software. The new software release image file can then be "burned" onto a suitable sized (16GB and up) SD card and installed in a new DSKY (or used to perform a complete system upgrade on an existing DSKY).
+
+# Things You'll Need
+* PC running a Debian-based distribution of GNU/Linux. This procedure was developed and tested using Ubuntu versions 16.04 and 18.04, others will certainly work, but YMMV
+* SD Card reader - many laptops have a built-in reader for SD cards, or a USB adapter can be purchased, don't forget the microSD adapter!
+* Fast internet connection - the build process for Raspbian will download multi-GB of files
+* A medium to high level of comfort using the command line interface in Linux, most of this procedure assumes you can user a Bash shell with limited assistance! 
+
+# Build the Base Raspbian OS Image
+The current stable version of Raspbian is named "Stretch" - this procedure will customize the build by eliminating many unneeded programs from the OS (like an office productivity suite) and copying extra files needed to configure the DSKY. The OS build process is almost completely automated and forked from the official Raspbian git repository.
+
+## Clone the pi-gen-dsky Repository
+
+```bash
+troy@todd:~/dsky$ git clone https://github.com/trjones4/pi-gen-dsky.git
+Cloning into 'pi-gen-dsky'...
+remote: Counting objects: 1268, done.
+remote: Total 1268 (delta 0), reused 0 (delta 0), pack-reused 1268
+Receiving objects: 100% (1268/1268), 751.65 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (591/591), done.
+Checking connectivity... done.
+troy@todd:~/dsky$
+```
+
+## Connect to your WiFi on First Boot
+By default, the OS is configured to connect to the SSID "MISSION CONTROL" with the password "Apollo1969". These settings can be changed any time when the Pi is running, but if you'd like a new network config to work the first time the Pi boots, you can edit the "wpa_supplicant.conf" file before building the OS image.
+
+```bash
+troy@todd:~/dsky/pi-gen-dsky$ vim stage2/02-net-tweaks/files/wpa_supplicant.conf
+ 
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=US
+ 
+network={
+        ssid="NETWORKNAME"
+        psk="PASSWORD"
+        key_mgmt=WPA-PSK
+}
+```
