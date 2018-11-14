@@ -91,9 +91,10 @@ sda 8:0 0 477G 0 disk
 ├─sda3 8:3 0 115.2G 0 part
 ├─sda1 8:1 0 39.2M 0 part
 └─sda6 8:6 0 238.5G 0 part /
+# mmcblk0 is the SD card device name
 mmcblk0 179:0 0 29.9G 0 disk
-├─mmcblk0p2 179:2 0 29.9G 0 part /media/troy/rootfs
-└─mmcblk0p1 179:1 0 43.1M 0 part /media/troy/boot
+├─mmcblk0p2 179:2 0 29.9G 0 part /media/troy/rootfs # main partition of the SD card
+└─mmcblk0p1 179:1 0 43.1M 0 part /media/troy/boot   # boot partition of the SD card
 ```
 
 For an SD card that has been used for a Pi before, you'll see two directories, "rootfs" and "boot". Now we need to unmount those directories.
@@ -140,7 +141,69 @@ pi@AGC:~/.config/lxsession/LXDE-pi $ vim autostart
 (write and quit)
 ```
 
-
+# Resize the SD Card Partitions
+- Insert SD card into host Linux PC (not the Pi!)
+- Use GParted to resize the "rootfs" file system down to 28GB
 
 # Create Release Image File
+Once the DSKY OS and virtualagc are configured and ready for release, we need to create a master disk image for copying onto other SD cards.
 
+- Shutdown the Pi and remove the SD card
+- Insert the SD card into the host PC, wait for auto-mount of the SD card
+- On the "boot" partition, edit the DSKY-VERSION.txt file with the latest release notes
+- Unmount the SD card
+
+## List the SD Partition Table Details
+By default, "dd" copies EVERYTHING from the disk - including empty space - but when creating the master image we only want the actual used data blocks.
+ 
+```bash
+troy@todd:~$ sudo fdisk -l /dev/mmcblk0
+Disk /dev/mmcblk0: 29.9 GiB, 32099008512 bytes, 62693376 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x2bb95b8d
+ 
+Device         Boot Start      End  Sectors  Size Id Type
+/dev/mmcblk0p1       8192    97921    89730 43.8M  c W95 FAT32 (LBA)
+/dev/mmcblk0p2      98304 54304767 54206464 25.9G 83 Linux
+troy@todd:~$
+```
+## Image SD Card
+
+```bash
+troy@todd:~/dsky$ sudo dd if=/dev/mmcblk0 of={DATE}-DSKY-{VERSION}.img bs=512 count=54304768 status=progress
+27781087744 bytes (28 GB, 26 GiB) copied, 468 s, 59.4 MB/s
+54304768+0 records in
+54304768+0 records out
+27804041216 bytes (28 GB, 26 GiB) copied, 468.971 s, 59.3 MB/s
+troy@todd:~/dsky$
+``` 
+
+Compress the image file for distribution. First check the original image file size
+
+```bash
+troy@todd:~/dsky$ ls -lah
+total 31G
+drwxrwxr-x  7 troy troy 4.0K Nov 14 09:21 .
+drwxr-xr-x 36 troy troy 4.0K Nov 13 14:17 ..
+-rw-r--r--  1 root root  26G Nov 14 09:28 2018-11-13-DSKY-2.21.img # image file is exact copy of the SD Card
+-rw-r--r--  1 troy troy  516 Nov  4 06:07 DSKY-VERSION.txt
+drwxrwxrwx  7 troy troy 4.0K Aug 11 14:20 LCD-show
+drwxrwxr-x 14 troy troy 4.0K Aug 12 00:41 pi-gen-dsky
+drwxrwxr-x 62 troy troy 4.0K Nov 11 11:11 virtualagc
+troy@todd:~/dsky$ 
+```
+Now use gzip to compress the image file - there is only a few GB of actual files on the SD card, so the image will compress very well!
+
+```bash
+troy@todd:~/dsky$ gzip -v 2018-11-13-DSKY-2.21.img 
+2018-11-13-DSKY-2.21.img:	 92.1% -- replaced with 2018-11-13-DSKY-2.21.img.gz
+troy@todd:~/dsky$ ls -lah 2018-11-13-DSKY-2.21.img.gz 
+-rw-r--r-- 1 troy troy 2.1G Nov 14 09:28 2018-11-13-DSKY-2.21.img.gz
+troy@todd:~/dsky$ 
+
+```
+
+Upload the compressed image and update the links on https://github.com/trjones4/TelemetricsDSKY/wiki/DSKY-Software-Releases
