@@ -67,6 +67,61 @@ I: Retrieving InRelease
 [18:47:12] End /home/troy/dsky/pi-gen-dsky
 
 ```
+# Write Base OS Image to SD Card
+Once the pi-gen build process completes, it outputs a binary disk image file that must be copied to an SD card for booting the Pi. Several packages must be configured while running on the Pi and some visual tweaks must be made before the final master software release image can be created.
+
+***
+**WARNING!**  We are about to overwrite everything on the target SD card, no data will survive!
+***
+
+## Mount - and then Unmount - Target SD Card
+Insert the SD card into the PC reader - in Ubuntu this will trigger and auto-mounting of the filesystems on that SD card. Before writing the image file, however, we need to unmount the filesystem.
+
+First, find the directory that has been used as the mount point for the SD card
+
+```bash
+troy@todd:~/dsky/pi-gen-dsky$ lsblk
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+loop1 7:1 0 792M 0 loop
+loop0 7:0 0 512B 0 loop
+sda 8:0 0 477G 0 disk
+├─sda4 8:4 0 1K 0 part
+├─sda2 8:2 0 11.8G 0 part
+├─sda5 8:5 0 7.9G 0 part [SWAP]
+├─sda3 8:3 0 115.2G 0 part
+├─sda1 8:1 0 39.2M 0 part
+└─sda6 8:6 0 238.5G 0 part /
+mmcblk0 179:0 0 29.9G 0 disk
+├─mmcblk0p2 179:2 0 29.9G 0 part /media/troy/rootfs
+└─mmcblk0p1 179:1 0 43.1M 0 part /media/troy/boot
+```
+
+For an SD card that has been used for a Pi before, you'll see two directories, "rootfs" and "boot". Now we need to unmount those directories.
+
+```bash
+troy@todd:~/dsky/pi-gen-dsky$ umount /media/troy/rootfs
+troy@todd:~/dsky/pi-gen-dsky$ umount /media/troy/boot
+ 
+# verify umounted using lsblk again - no mount directories listed for mmcblk0
+ 
+troy@todd:~/dsky/pi-gen-dsky$ lsblk
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+loop1 7:1 0 792M 0 loop
+loop0 7:0 0 512B 0 loop
+sda 8:0 0 477G 0 disk
+├─sda4 8:4 0 1K 0 part
+├─sda2 8:2 0 11.8G 0 part
+├─sda5 8:5 0 7.9G 0 part [SWAP]
+├─sda3 8:3 0 115.2G 0 part
+├─sda1 8:1 0 39.2M 0 part
+└─sda6 8:6 0 238.5G 0 part /
+mmcblk0 179:0 0 29.9G 0 disk
+├─mmcblk0p2 179:2 0 29.9G 0 part
+└─mmcblk0p1 179:1 0 43.1M 0 part
+troy@todd:~/dsky/pi-gen$
+```
+
+
 
 # Configure Pixel Desktop Environment
 
@@ -84,3 +139,8 @@ pi@AGC:~/.config/lxsession/LXDE-pi $ vim autostart
 
 (write and quit)
 ```
+
+
+
+# Create Release Image File
+
