@@ -27,4 +27,21 @@ You can tell because you have a mouse pointer on the screen. (Obviously the DSKY
 
 // insert desktop pic showing menu bar
 
+# Shutdown & Power Off
+The internal Raspberry Pi computer can be properly shutdown using to methods: 1) via the DSKY menu system or 2) using the Linux operating system menu. It is important to properly shutdown the internal computer to avoid corruption of data on the hard drive.
+
+## DSKY Menu Shutdown
+To shutdown your DSKY using the main menu, you must first enter the hidden "Maintenance Menu" by hitting the "RSET" key on your DSKY or "R" on your keyboard (lower case "r" is valid as well). This menu is password protected, you will be prompted to type the password: "19697RSET" or "19697R" or "19697r", and then hitting "ENTR" on the DSKY or "Enter" on your keyboard.
+
+![entering the DSKY maintenance menu password](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/maint_menu_enter_password.png)
+
+If you enter the password incorrectly, you will see a brief "Permission Denied" message and be returned to the main menu. There is no penalty for incorrect password attempts - so try again :) 
+
+The "Maintenance Menu", shown below, has many options that will be covered in other sections - for now we only care about the "Shutdown" option, #2. 
+
+![DSKY Maintenance Menu](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/maint_menu_top.png)
+
+After entering "2", you will be presented with a confirmation question - type "1" to confirm shutdown and the DSKY will power off.
+
+![confirm shutdown via maintenance menu](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/maint_menu_confirm_shutdown.png)
 
