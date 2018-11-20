@@ -31,10 +31,13 @@ You can tell because you have a mouse pointer on the screen. (Obviously the DSKY
 Connecting your DSKY to the Internet is not strictly required for operation, however, future software updates with new features will only be available via direct download from the Internet. Follow these steps to connect your DSKY to a WiFi network.
 
 * From the desktop, move your mouse pointer to the lower left corner to reveal the menu bar (shown below)
+
+![Desktop menu bar active](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
+
 * Click the WiFi icon (looks like a fan)
 * Your will see a list of all active WiFi access points detected by the DSKY
 
-![Desktop menu bar active](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
+![Showing available WiFi access points](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/show_available_wifi_access_points.jpg)
 
 * Select the desired network (with your mouse or stylus)
 * Enter the network password, hit Ok or Enter
