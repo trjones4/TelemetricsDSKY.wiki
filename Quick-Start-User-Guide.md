@@ -27,6 +27,28 @@ You can tell because you have a mouse pointer on the screen. (Obviously the DSKY
 
 // insert desktop pic showing menu bar
 
+# Connecting to a WiFi Network
+Connecting your DSKY to the Internet is not strictly required for operation, however, future software updates with new features will only be available via direct download from the Internet. Follow these steps to connect your DSKY to a WiFi network.
+
+* From the desktop, move your mouse pointer to the lower left corner to reveal the menu bar (shown below)
+* Click the WiFi icon (looks like a fan)
+* Your will see a list of all active WiFi access points detected by the DSKY
+
+![Desktop menu bar active](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
+
+* Select the desired network (with your mouse or stylus)
+* Enter the network password, hit Ok or Enter
+
+![Enter wifi password dialog box](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/enter_wifi_password.png)
+
+* Once your DSKY connects to the WiFi network, check the IP address
+* Hover the mouse cursor (don't click) for a few seconds, you will see a small window pop up over the icon
+
+![Showing WiFi address details](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_wifi_tooltip.png)
+
+* Check that "wlan0" is associated with your selected network
+* Check that "wlan0" is "Configured" and has an IP address (typically of the form 192.168.1.X)
+
 # Shutdown & Power Off
 The internal Raspberry Pi computer can be properly shutdown using to methods: 1) via the DSKY menu system or 2) using the Linux operating system menu. It is important to properly shutdown the internal computer to avoid corruption of data on the hard drive.
 
