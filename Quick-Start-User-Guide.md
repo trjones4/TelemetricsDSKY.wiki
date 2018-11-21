@@ -21,11 +21,9 @@ On the full size DSKYs, the power switch is on the left side of the rear compart
 
 A color test pattern will display, then the computer starts loading files as it boots. Eventually, in about a minute, the Pi will be booted up and the background graphic will display. It looks like a DSKY screen but it is just a picture of the DSKY screen set as the desktop background.
 
-// insert desktop pic no menus
+You can tell because you have a mouse pointer on the screen. (Obviously the DSKY did not have a mouse pointer.) This is the Pi screen background and you can change it if you want in the screen settings of the Pi. Move the mouse pointer (or touch with the stylus) to the lower edge of the screen and you will see a series of small icons appear - this is the main menu bar.
 
-You can tell because you have a mouse pointer on the screen. (Obviously the DSKY did not have a mouse pointer.) This is the Pi screen background and you can change it if you want in the screen settings of the Pi. Move the mouse pointer (or touch with the stylus) to the upper-left corner of the screen and you will see a series of small icons appear - this is the main menu bar.
-
-// insert desktop pic showing menu bar
+![DSKY Desktop with menu bar activated](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
 
 # Connecting to a WiFi Network
 Connecting your DSKY to the Internet is not strictly required for operation, however, future software updates with new features will only be available via direct download from the Internet. Follow these steps to connect your DSKY to a WiFi network.
@@ -51,6 +49,19 @@ Connecting your DSKY to the Internet is not strictly required for operation, how
 
 * Check that "wlan0" is associated with your selected network
 * Check that "wlan0" is "Configured" and has an IP address (typically of the form 192.168.1.X)
+
+# Running the Apollo Guidance Simulator Software
+To begin using your DSKY for live or playback operations, you must run the VirtualAGC software that emulates the processor and software used on each Apollo mission. The software is launched from an icon on the desktop of your DSKY - the icon is disguised as the "COMP ACTY" indicator in the upper left corner labeled "piDSKY2".
+
+![DSKY Desktop with "COMP ACTY' icon for launching AGC simulator](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
+
+Double-click (or tap with the stylus) on the "COMP ACTY" icon to launch the DSKY menu that allows you select the Apollo mission to simulate. The "Missions" menu will load with options for running the Virtual AGC simulator with your DSKY. The numbered "Missions" (0-9) will start an interactive Virtual AGC simulation running the software load specific for for either the Command Module (CM) or Lunar Module (LM) on each mission. Selecting one of these interactive mission simulations will require the user to enter the correct commands (nouns and verbs) available for that mission. 
+
+![DSKY main menu for selecting missions ](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/dsky_main_menu.png)
+
+Alternatively, you may playback pre-recorded missions which will execute the commands as performed on each mission. On the main menu, you may select playback of the Apollo 11 LM moon landing by selecting "-". To access other playback missions, select "+" for "Other Scenarios", which will bring up the following menu, select either the Apollo 8 Launch, Apollo 11 Launch or Lunar Landing.
+
+![DSKY menu other playback scenarios](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/dsky_other_scenarios_menu.png)
 
 # Shutdown & Power Off
 The internal Raspberry Pi computer can be properly shutdown using to methods: 1) via the DSKY menu system or 2) using the Linux operating system menu. It is important to properly shutdown the internal computer to avoid corruption of data on the hard drive.
