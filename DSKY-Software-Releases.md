@@ -50,3 +50,17 @@ Author: Ron Burkey <rburkey2005@earthlink.net>
 Date:   Sat Mar 10 12:34:30 2018 -0600
 
 + Patched (non-git) version of piDSKY2.py to correct separator bars 
+
+# DSKY Software Version 1.0
+Shipped with the first batch of DSKY units. This release was hand-configured by @rburkey2005 (Ron Burkey), the lead developer of the [ViritualAGC](https://github.com/virtualagc/virtualagc) project. In terms of DSKY functionality, there are only minor differences with the DSKY 2+ releases, but the base Raspbian OS is quite outdated and many security related packages have been fixed in the years since that release (OpenSSH for example).  
+
+Users with this version should be aware that upgrading to DSKY Software 2+ is possible, but requires removing the internal SD card from the RaspberryPi and writing and entirely new image file to that card.
+
+I don't have many details on this version, but what I know so far:
+
+## Raspbian OS Base Build
+Jessie
+
+## VirtualAGC Build
+Don't know the exact build, but believe it was a December 2017 version
+
