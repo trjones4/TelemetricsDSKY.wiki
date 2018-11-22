@@ -1,3 +1,17 @@
+# Failure to Boot
+
+When the power to the DSKY is interrupted due to a low battery or outright power loss, some files in the PI are not closed properly. The next time the Pi boots up, it sees the files were not closed, so it assumes they are open. The Pi will not be able to open a file if it is already listed as open, so what it does is give you a command prompt and a little information. Basically it is saying "I cant proceed with starting up because the file system is not like it is expected to be on a fresh boot, the control files are already in use, by somebody other than me, the Pi. Then it says to either enter a command to reboot, or enter a command to close all the open files and boot in the default configuration.
+
+![Error screen when Pi fails to boot](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/pi_boot_failure_screen.jpeg)
+
+The command to type is "systemctl default" and press enter.
+
+The Pi will close all open files, and then reboot. This will fix the problem 99% of the time. If it does not fix the problem, you have to replace the microsd card. They cost $12 plus shipping or shipping and your old micro sd card.
+
+To change the micro sd card you have to remove the top cover, remove the display module bezel, remove the display module, remove the sd card cover tape, then using tweezers remove the card, reinsert the new card and then reassemble.
+
+The other command to issue is just a "systemctl reboot". this usually does not fix the open file problem, it is how you reboot a Pi from a command line. Its a handy command since we dont have a reset button on the DSKY.
+
 # Reverting VirtualAGC to a Working Version
 
 If an update to the VirtualAGC code base breaks functionality, you will need to revert the changes to the source code on your DSKY and re-compile the software.
