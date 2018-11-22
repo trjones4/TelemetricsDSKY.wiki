@@ -50,8 +50,8 @@ Connecting your DSKY to the Internet is not strictly required for operation, how
 * Check that "wlan0" is associated with your selected network
 * Check that "wlan0" is "Configured" and has an IP address (typically of the form 192.168.1.X)
 
-# Running the Apollo Guidance Simulator Software
-To begin using your DSKY for live or playback operations, you must run the VirtualAGC software that emulates the processor and software used on each Apollo mission. The software is launched from an icon on the desktop of your DSKY - the icon is disguised as the "COMP ACTY" indicator in the upper left corner labeled "piDSKY2".
+# Running the AGC Simulator + DSKY Display Software
+To begin using your DSKY for live or playback operations, you must run the VirtualAGC software that emulates the processor used on each Apollo mission and the DSKY screen display. The software is launched from an icon on the desktop of your DSKY - the icon is disguised as the "COMP ACTY" indicator in the upper left corner labeled "piDSKY2".
 
 ![DSKY Desktop with "COMP ACTY' icon for launching AGC simulator](https://github.com/trjones4/TelemetricsDSKY/blob/master/wiki/bottom_menu_bar_active.png)
 
