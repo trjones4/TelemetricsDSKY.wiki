@@ -1,3 +1,8 @@
+# What Version do I Have?
+Prior to version 2.2, there was not a good way to find which version of DSKY software you were running. But you should start by checking for the existence of a file in the /boot directory of your DSKY named "DSKY-VERSION.txt". If that file exists, you can open it and read the version information (duplicate of these release notes). 
+
+If that file does NOT exist, you most likely are running version 1.0 software (which is based on Raspbian Jessie). There is nothing inherently wrong with version 1.0 software functionality for most users, but if you leave your DSKY connected to the internet it's worth considering an upgrade. Users can upgrade by re-imaging their SD card - but this process can be tricky so please post a comment here if you'd like more details!
+
 # DSKY Software Version 2.21
 
 [Download DSKY Software 2.21 Compressed Image File - 2GB](https://drive.google.com/open?id=1SbANFComOxJUvGeqfQhO68nJ-5e3BPrg)
