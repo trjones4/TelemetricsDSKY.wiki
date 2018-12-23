@@ -7,7 +7,7 @@ The AGC, DSKY, and most other parts of each Apollo spacecraft guidance system we
 
 Both the Lunar Module (LM) and the Command Module (CM) had a Computer Subsystem with identical hardware (AGC + DSKY), but they ran different software loads specific to their spacecraft. The CM, for example, did not need a landing program! 
 
-The software for the AGC was written by a team of developers led by Margret Hamilton - an pioneer in software engineering with experience developing software for multiple computing systems before joining Draper for the Apollo program.
+The software for the AGC was written by a team of developers led by [Margaret Hamilton](https://en.wikipedia.org/wiki/Margaret_Hamilton_(scientist)) - a pioneer in software engineering with experience developing software for multiple computing systems before joining Draper for the Apollo program. In the picture below, she is standing next to a printout of the source code developed for the Apollo program.
  
 <a title="Draper Laboratory; restored by Adam Cuerden. [Public domain], via Wikimedia Commons" href="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg"><img width="256" alt="Margaret Hamilton - restoration" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Margaret_Hamilton_-_restoration.jpg/256px-Margaret_Hamilton_-_restoration.jpg"></a>
 
